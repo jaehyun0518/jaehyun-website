@@ -1,0 +1,116 @@
+// Research Interests - dedicated page (layouts/research-interests/single.html)
+
+.page-intro {
+  color: var(--c-text-80);
+  margin-bottom: 2.5rem;
+  max-width: 65ch;
+}
+
+.interests-detail-list {
+  display: flex;
+  flex-direction: column;
+  gap: 3rem;
+
+  a {
+    transition: background-color 0.3s ease;
+  }
+
+  a:hover {
+    background-color: var(--c-hot-10);
+    transition: background-color 0.3s ease;
+
+    .interest-title { color: $tangerine; }
+  }
+}
+
+.interest-detail {
+
+  border: 1px solid var(--c-text-30);
+  border-radius: 8px;
+  padding: 1.5rem;
+  box-shadow: 0 2px 4px var(--c-text-20);
+
+  .interest-title {
+    font-size: 1.4rem;
+    margin-bottom: 0.4rem;
+
+    a {
+      color: $carbon;
+      &:hover { color: $tangerine; }
+    }
+  }
+
+  .interest-summary {
+    color: $walnut;
+    font-style: italic;
+    margin-bottom: 1rem;
+  }
+
+  .interest-body {
+    line-height: 1.7;
+    max-width: 65ch;
+
+    p { margin-bottom: 1rem; }
+
+    a {
+      color: $forest;
+      text-decoration: underline;
+      text-underline-offset: 2px;
+
+      &:hover { color: $tangerine; }
+    }
+  }
+}
+
+// Dedicated single interest page
+.interest-single {
+  .interest-lead {
+    font-size: 1.15rem;
+    color: $walnut;
+    font-style: italic;
+    margin-bottom: 1.5rem;
+    max-width: 65ch;
+  }
+}
+
+// Related publications on an interest page
+.related-pubs {
+  margin-top: 2.5rem;
+
+  h2 {
+    font-size: 1.2rem;
+    border-bottom: 2px solid var(--c-accent-40);
+    padding-bottom: 0.4rem;
+    margin-bottom: 1rem;
+  }
+
+  ul { list-style: none; padding: 0; margin: 0; }
+
+  li {
+    margin-bottom: 0.6rem;
+    padding-left: 1rem;
+    border-left: 2px solid var(--c-hot-55);
+  }
+
+  .rp-title {
+    font-weight: 500;
+    color: $carbon;
+    margin-right: 0.5rem;
+
+    &:hover { color: $tangerine; }
+  }
+
+  .rp-venue {
+    color: var(--c-text-60);
+    font-size: 0.9rem;
+  }
+}
+
+// Back-reference from a publication page to its interest
+.pub-interest {
+  margin-top: 1.5rem;
+  font-size: 0.95rem;
+  color: var(--c-text-70);
+}
+
+.back-link { margin-top: 2.5rem; }

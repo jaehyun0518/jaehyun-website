@@ -1,0 +1,16 @@
+description: Ph.D. in GIST DS Lab
+tagline: Artificial General Intelligence
+faviconEmoji: 🍶
+profileImage: images/profile.svg
+email: jaehyun00518@gmail.com
+googleScholar: https://scholar.google.com/citations?user=vsorifkAAAAJ&hl=ko
+github: https://github.com/jaehyun0518?tab=repositories
+linkedin: https://www.linkedin.com/in/jaehyun-park-11315341b/
+cvPdf: cv.pdf
+palette: plum
+sections:
+  research: true
+  publications: true
+  blog: false
+  news: false
+  cv: true

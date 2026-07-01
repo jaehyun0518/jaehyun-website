@@ -1,0 +1,16 @@
+# Each entry becomes a page at /research-interests/<slugified-title>/.
+# `details` is markdown and renders as the page body. A publication links here
+# when its `interest` field matches one of these titles exactly.
+- title: Test Time Training
+  summary: How can AI rapidly adapt to unseen environments?
+  details: |
+    AI systems often perform well on data distributions similar to those encountered during training, but their performance can deteriorate significantly in novel or previously unseen environments. This limitation indicates that current AI systems have relatively weak adaptability. Humans, in contrast, can rapidly adapt to unfamiliar situations by combining prior knowledge with newly acquired information. I therefore believe that test-time adaptation is essential for enabling AI systems to generalize effectively and respond flexibly to changing environments.
+
+- title: Skill Learning
+  summary: How can AI discover useful skills from large-scale of data?
+  details: |
+    Large-scale datasets are commonly used to train artificial intelligence systems. So far, most research has focused primarily on exposing AI models to these datasets and optimizing their performance through training. In the future, however, AI systems will need to autonomously identify which skills are useful from the data and continuously improve their parameters based on those discoveries. I am particularly interested in understanding what constitutes a useful skill and how such discovered skills can be effectively learned and incorporated into an AI system.
+- title: ARC-AGI
+  summary: What is the difference between Human and AI generalization?
+  details: |
+    ARC-AGI is worth studying because it tests whether AI systems can generalize to genuinely novel problems rather than relying on memorized patterns or large-scale training data. Its tasks are simple for humans to understand but often difficult for modern models, revealing a gap between statistical pattern recognition and flexible reasoning. This makes ARC-AGI especially interesting as a benchmark for abstraction, compositionality, and sample-efficient learning—capabilities that are likely essential for building more general, reliable, and human-like artificial intelligence.

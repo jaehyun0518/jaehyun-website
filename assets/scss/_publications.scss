@@ -1,0 +1,147 @@
+// Publications Page Styles
+
+.page-header {
+  margin-bottom: 2rem;
+  padding-bottom: 0.6rem;
+  border-bottom: 2px solid var(--c-accent-40);
+
+  h1 {
+    font-size: 2.5rem;
+    margin-bottom: 0;
+  }
+}
+
+.filter-tabs {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin-bottom: 3rem;
+}
+
+.filter-btn {
+  background: transparent;
+  border: 1px solid var(--c-text-10);
+  border-radius: 9999px;
+  padding: 0.4rem 1rem;
+  font-size: 0.9rem;
+  color: var(--c-text-70);
+  cursor: pointer;
+  transition: all 0.2s ease;
+  
+  &:hover {
+    background: var(--c-text-05);
+    color: $carbon;
+  }
+  
+  &.active {
+    background: $carbon;
+    color: $porcelain;
+    border-color: $carbon;
+  }
+}
+
+.year-heading {
+  font-size: 2rem;
+  color: var(--c-text-15);
+  margin-top: 3rem;
+  margin-bottom: 1.5rem;
+  letter-spacing: 0.05em;
+}
+
+.pub-entry {
+  border-left: 2px solid var(--c-text-10);
+  padding-left: 1.5rem;
+  margin-bottom: 2.5rem;
+  
+  // For JS filtering
+  &.hidden {
+    display: none;
+  }
+
+}
+
+.pub-title {
+  margin: 0 0 0.25rem 0;
+  font-size: 1.1rem;
+  color : $carbon;
+  
+  a {
+    color: $carbon;
+    text-decoration: none;
+    
+    &:hover {
+      text-decoration: underline;
+      color: $forest;
+    }
+  }
+}
+
+.pub-authors {
+  font-size: 0.95rem;
+  color: var(--c-text-70);
+  font-style: italic;
+  margin-bottom: 0.5rem;
+  
+  strong {
+    font-style: normal;
+    color: $carbon;
+  }
+}
+
+.pub-meta {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.75rem;
+  margin-bottom: 0.75rem;
+}
+
+.pub-venue {
+  font-weight: 500;
+  font-size: 0.9rem;
+}
+
+.pub-badge {
+  background-color: var(--c-warm-10);
+  color: $walnut;
+  padding: 0.1rem 0.5rem;
+  border-radius: 4px;
+  font-size: 0.75rem;
+  font-weight: 500;
+}
+
+.pub-award {
+  color: $tangerine;
+  font-size: 0.85rem;
+  font-weight: 500;
+}
+
+.pub-links {
+  display: flex;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
+
+.link-pill {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.25rem;
+  border: 1px solid var(--c-text-15);
+  padding: 0.25rem 0.6rem;
+  border-radius: 9999px;
+  font-size: 0.8rem;
+  color: var(--c-text-80);
+  
+  &:hover {
+    border-color: $tangerine;
+    color: $tangerine;
+    background-color: var(--c-hot-06);
+  }
+}
+
+// Dedicated single publication page
+.pub-single {
+  .pub-authors { margin-bottom: 0.75rem; }
+  .pub-meta { margin-bottom: 1rem; }
+  .pub-abstract { margin-top: 2rem; max-width: 65ch; }
+}

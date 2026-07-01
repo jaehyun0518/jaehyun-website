@@ -1,0 +1,30 @@
+# Curriculum vitae data. Four optional sections - education, awards, service,
+# teaching - each rendered only if present. The cv-section partial detects the
+# section by a distinctive key (degree / course / role / title).
+education:
+  - institution: Gwangju Institute of Science and Technology (GIST)
+    degree: Integrated M.S.–Ph.D. in DS Lab
+    advisor: Advised by Prof. Sundong Kim
+    period: 2023 - Present
+  - institution: Gwangju Institute of Science and Technology (GIST)
+    degree: B.S. in EECS
+    period: 2019 - 2023
+# awards:
+#   - title: Outstanding Pour Award, BrewNIPS
+#     year: 2025
+#   - title: Golden Ladle Fellowship
+#     year: 2023
+# service:
+#   - role: Reviewer
+#     detail: BrewNIPS, ICML, ICLR (2024 - 2025)
+#   - role: Workshop Organizer
+#     detail: Workshop on Fermentation, ICML 2025
+teaching:
+  - course: Machine learning and Deep learning
+    role: Teaching Assistant
+    institution: GIST
+    period: 2024
+  - course: Computer Programming
+    role: Teaching Assistant
+    institution: GIST
+    period: 2021 - 2024

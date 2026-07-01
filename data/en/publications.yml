@@ -1,0 +1,64 @@
+- title: 'Unraveling the ARC Puzzle: Mimicking Human Solutions with Object-Centric Decision Transformer'
+  authors: '**Jaehyun Park**, Jaegyun Im, Sanha Hwang, Mintaek Lim, Sabina Ualibekova, Sejin Kim, Sundong Kim'
+  venue: ICML
+  year: 2023
+  type: Workshop
+  selected: true
+  interest: Offline Reinforcement Learning, ARC-AGI
+  paperUrl: https://openreview.net/pdf?id=F9QfmL6IjZ
+  codeUrl: https://github.com/GIST-DSLab/ARC_DT
+- title: 'DIAR: Diffusion-model-guided Implicit Q-learning with Adaptive Revaluation'
+  authors: '**Jaehyun Park**, Yunho Kim, Sejin Kim, Byung-Jun Lee, Sundong Kim'
+  venue: CoRL
+  year: 2025
+  type: Workshop
+  selected: true
+  interest: Offline Reinforcement Learning, Diffusion Model
+  paperUrl: https://arxiv.org/pdf/2410.11338?
+- title: On the Role of Proposal Support in Diffusion-Based Offline RL for Sequential Decision-Making
+  authors: 'Yunho Kim, **Jaehyun Park**, Heejun Kim, Sejin Kim, Byung-Jun Lee, Sundong Kim'
+  venue: arXiv
+  year: 2024
+  type: Preprint
+  interest: Offline Reinforcement Learning, Diffusion Model
+  paperUrl: https://arxiv.org/pdf/2410.11324
+
+
+
+
+# - title: Learning Robust Brews from Limited Nuruk
+#   authors: '**Joomo Makguli**, Bo-ri Lee, Han Saemi'
+#   venue: BrewNIPS
+#   year: 2025
+#   type: Conference
+#   selected: true
+#   award: Outstanding Pour Award
+#   interest: Fermentation Dynamics
+#   paperUrl: https://example.com/paper
+#   codeUrl: https://github.com/example/repo
+#   dataUrl: https://example.com/dataset
+#   projectUrl: https://example.com/project
+#   abstract: Placeholder abstract. Replace with your paper's abstract - it renders as the body of this publication's dedicated page. We show that a flavor profile learned from a single autumn batch of nuruk transfers to spring and summer fermentations with no loss of body.
+# - title: On the Generalization of Brews Under Temperature Shift
+#   authors: Bo-ri Lee, **Joomo Makguli**
+#   venue: Journal of Makgeolli Learning Research
+#   year: 2024
+#   type: Journal
+#   selected: true
+#   paperUrl: https://example.com/paper
+#   codeUrl: https://github.com/example/repo
+#   interest: Fermentation Dynamics
+# - title: A Simple Baseline for Few-Sip Tasting
+#   authors: '**Joomo Makguli**, Maria Garcia'
+#   venue: ICML Workshop on Fermentation
+#   year: 2024
+#   type: Workshop
+#   paperUrl: https://example.com/paper
+#   interest: Fermentation Dynamics
+# - title: Toward Interpretable Tavern Science
+#   authors: '**Joomo Makguli**, Wei Chen, Sofia Rossi'
+#   venue: arXiv
+#   year: 2025
+#   type: Preprint
+#   paperUrl: https://arxiv.org/abs/0000.00000
+#   codeUrl: https://github.com/example/repo

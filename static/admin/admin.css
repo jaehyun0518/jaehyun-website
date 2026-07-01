@@ -1,0 +1,511 @@
+/* Content Dashboard - mirrors the site's theming: an owner palette (data-palette
+   on <html>, from params.palette) and a visitor light/dark mode (data-theme,
+   shared with the site via the 'theme' localStorage key). Translucent tokens use
+   CSS relative-color syntax so flipping a base color cascades (2023+ browsers). */
+
+:root {
+  /* Surfaces + text (flipped in dark mode below). */
+  --carbon: #1B1B1B;       /* text */
+  --porcelain: #FEFEFA;    /* page background */
+  --surface: #ffffff;      /* cards, popovers, inputs */
+  /* Accents (overridden per palette). Default = "forest". */
+  --forest: #228B22;
+  --walnut: #704214;
+  --tangerine: #FF8000;
+  /* Derived */
+  --forest-dark: hsl(from var(--forest) h s calc(l - 8));
+  --line: rgb(from var(--carbon) r g b / 0.12);
+  --muted: rgb(from var(--carbon) r g b / 0.6);
+  --field-bg: var(--surface);
+}
+
+/* Owner palettes (accents only) - values match assets/scss/_theme.scss. */
+[data-palette="slate"]   { --forest: #3b6ea5; --walnut: #566072; --tangerine: #d98324; }
+[data-palette="crimson"] { --forest: #a4243b; --walnut: #7a3b2e; --tangerine: #e07a5f; }
+[data-palette="plum"]    { --forest: #6b4e8f; --walnut: #6d5a7a; --tangerine: #d08a5e; }
+
+/* Dark mode - flip surfaces; derived translucents follow automatically. */
+[data-theme="dark"] {
+  --carbon: #ECEAE3;
+  --porcelain: #1A1A18;
+  --surface: #232320;
+}
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  font-family: 'Chiron GoRound TC', 'Roboto', sans-serif;
+  color: var(--carbon);
+  background: var(--porcelain);
+  line-height: 1.55;
+}
+
+.hidden { display: none !important; }
+
+h1, h2, h3 { color: var(--carbon); line-height: 1.25; }
+
+a { color: var(--forest); }
+
+code {
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.9em;
+  background: rgb(from var(--carbon) r g b / 0.06);
+  padding: 1px 5px;
+  border-radius: 4px;
+}
+
+/* ---- Buttons ---- */
+.btn {
+  font: inherit;
+  cursor: pointer;
+  border: 1px solid transparent;
+  border-radius: 6px;
+  padding: 0.5rem 1rem;
+  font-weight: 500;
+  background: none;
+  transition: background 0.15s, border-color 0.15s, color 0.15s;
+}
+.btn--primary { background: var(--forest); color: var(--porcelain); }
+.btn--primary:hover { background: var(--forest-dark); }
+.btn--ghost { border-color: var(--line); color: var(--carbon); }
+.btn--ghost:hover { border-color: var(--carbon); }
+/* A lighter shade of the primary color (not a faint tint) - solid fill, just brighter than .btn--primary. */
+.btn--soft { background: hsl(from var(--forest) h s calc(l + 18)); color: var(--porcelain); }
+.btn--soft:hover { background: var(--forest); }
+.btn--danger { color: #b00020; border-color: rgba(176, 0, 32, 0.3); }
+.btn--danger:hover { background: rgba(176, 0, 32, 0.08); }
+.btn--sm { padding: 0.3rem 0.65rem; font-size: 0.85rem; }
+.btn:disabled { opacity: 0.5; cursor: not-allowed; }
+
+/* ---- Login ---- */
+.login {
+  min-height: 100vh;
+  display: flex;
+  align-items: center;
+  justify-content: center;
+  padding: 1.5rem;
+}
+.login-card {
+  width: 100%;
+  max-width: 460px;
+  border: 1px solid var(--line);
+  border-radius: 10px;
+  padding: 2rem;
+  background: var(--surface);
+}
+.login-card h1 { font-size: 1.5rem; margin-bottom: 1rem; color: var(--forest); }
+.login-help { font-size: 0.9rem; color: var(--muted); margin-bottom: 1.25rem; }
+.login-meta { font-size: 0.8rem; color: var(--muted); margin-top: 1rem; }
+#token-input {
+  width: 100%;
+  font: inherit;
+  padding: 0.6rem 0.75rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  margin-bottom: 0.75rem;
+  background: var(--field-bg);
+}
+#token-input:focus { outline: 2px solid rgb(from var(--forest) r g b / 0.4); border-color: var(--forest); }
+#authorize-btn { width: 100%; }
+#connect-btn { width: 100%; }
+.login-hint { font-size: 0.8rem; color: var(--muted); margin: 0.6rem 0 1.25rem; text-align: center; }
+
+.error { color: #b00020; font-size: 0.85rem; margin-top: 0.75rem; }
+
+/* ---- Theme toggle (light/dark) ---- */
+.theme-toggle {
+  cursor: pointer;
+  border: 1px solid var(--line);
+  border-radius: 50%;
+  width: 1.9rem;
+  height: 1.9rem;
+  background: none;
+  color: var(--carbon);
+  font-size: 0.9rem;
+  line-height: 1;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+}
+.theme-toggle:hover { border-color: var(--carbon); }
+
+/* ---- Top bar ---- */
+.topbar {
+  position: sticky;
+  top: 0;
+  z-index: 10;
+  display: flex;
+  align-items: center;
+  gap: 1.5rem;
+  padding: 0.6rem 1.5rem;
+  background: var(--porcelain);
+  border-bottom: 1px solid var(--line);
+}
+.topbar-brand { font-weight: 700; color: var(--forest); }
+.topbar-nav { display: flex; gap: 0.25rem; flex-wrap: wrap; }
+.topbar-right { margin-left: auto; display: flex; align-items: center; gap: 1rem; }
+.topbar-link { font-size: 0.9rem; }
+.tab {
+  font: inherit;
+  cursor: pointer;
+  border: none;
+  background: none;
+  color: var(--muted);
+  padding: 0.4rem 0.75rem;
+  border-radius: 6px;
+  font-weight: 500;
+}
+.tab:hover { background: rgb(from var(--carbon) r g b / 0.05); color: var(--carbon); }
+.tab.active { background: var(--carbon); color: var(--porcelain); }
+
+/* ---- View container ---- */
+.view {
+  max-width: 880px;
+  margin: 0 auto;
+  padding: 2rem 1.5rem 4rem;
+}
+/* Full-width editor mode (blog post / research interest), with a split preview. */
+.view--wide { max-width: none; }
+.editor-meta { max-width: 760px; }
+
+.view-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-bottom: 1.5rem;
+}
+.view-head h2 { font-size: 1.5rem; }
+.view-actions { display: flex; gap: 0.5rem; }
+
+/* ---- Lists (blog index, data entries) ---- */
+.row-list { display: flex; flex-direction: column; gap: 0.5rem; }
+.row {
+  display: flex;
+  align-items: center;
+  gap: 1rem;
+  padding: 0.85rem 1rem;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+}
+.row-main { flex: 1; min-width: 0; }
+.row-title { font-weight: 500; }
+.row-meta { font-size: 0.85rem; color: var(--muted); }
+.row-actions { display: flex; gap: 0.4rem; flex-shrink: 0; }
+.badge {
+  font-size: 0.7rem;
+  font-weight: 600;
+  padding: 1px 7px;
+  border-radius: 10px;
+  background: rgb(from var(--tangerine) r g b / 0.15);
+  color: var(--tangerine);
+}
+
+.empty { color: var(--muted); padding: 2rem 0; text-align: center; }
+
+/* ---- Forms ---- */
+.field { margin-bottom: 1.1rem; }
+.field > label {
+  display: block;
+  font-size: 0.85rem;
+  font-weight: 500;
+  margin-bottom: 0.3rem;
+  color: var(--walnut);
+}
+.field input[type="text"],
+.field input[type="number"],
+.field input[type="date"],
+.field textarea,
+.field select {
+  width: 100%;
+  font: inherit;
+  padding: 0.5rem 0.65rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field-bg);
+  color: var(--carbon);
+}
+.field input[type="date"] { color-scheme: light; }
+[data-theme="dark"] .field input[type="date"] { color-scheme: dark; }
+.field textarea { resize: vertical; }
+.field input:focus, .field textarea:focus, .field select:focus {
+  outline: 2px solid rgb(from var(--forest) r g b / 0.35);
+  border-color: var(--forest);
+}
+.field--inline { display: flex; align-items: center; gap: 0.5rem; }
+.field--inline label { margin: 0; color: var(--carbon); }
+.field-row { display: flex; gap: 1rem; flex-wrap: wrap; }
+.field-row > .field { flex: 1; min-width: 160px; }
+
+/* ---- Language selectors (display vs content) + Site Settings ---- */
+.lang-control { display: inline-flex; align-items: center; gap: 0.35rem; cursor: pointer; }
+.lang-control__label {
+  font-size: 0.7rem;
+  font-weight: 600;
+  color: var(--muted);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.lang-select {
+  font: inherit;
+  padding: 0.25rem 0.4rem;
+  border: 1px solid rgb(from var(--carbon) r g b / 0.2);
+  border-radius: 4px;
+  background: var(--porcelain);
+  color: var(--carbon);
+}
+.settings-note { font-size: 0.85rem; color: var(--muted); margin-bottom: 1.5rem; }
+.settings-grid { display: grid; grid-template-columns: 1fr 1fr; gap: 0 1.25rem; }
+.settings-grid .field:first-child { grid-column: 1 / -1; }
+.settings-subhead { font-size: 1rem; margin: 1rem 0 0.75rem; color: var(--walnut); }
+.settings-sections { display: flex; flex-wrap: wrap; gap: 0.5rem 1.5rem; }
+.settings-sections .field { margin-bottom: 0.5rem; }
+@media (max-width: 600px) { .settings-grid { grid-template-columns: 1fr; } }
+
+/* ---- Emoji picker (News icon) ---- */
+.emoji-field { position: relative; display: flex; gap: 0.5rem; align-items: center; }
+.emoji-field input { width: auto !important; flex: 1 1 160px; }
+.emoji-pop {
+  position: absolute;
+  top: calc(100% + 4px);
+  left: 0;
+  z-index: 5;
+  display: grid;
+  grid-template-columns: repeat(8, 1fr);
+  gap: 2px;
+  padding: 0.5rem;
+  background: var(--surface);
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  box-shadow: 0 6px 20px rgba(0, 0, 0, 0.12);
+}
+.emoji-pick {
+  font-size: 1.25rem;
+  line-height: 1;
+  border: none;
+  background: none;
+  cursor: pointer;
+  padding: 5px;
+  border-radius: 5px;
+}
+.emoji-pick:hover { background: rgb(from var(--carbon) r g b / 0.08); }
+
+/* ---- Nested list editor (papers, cv sections) ---- */
+.list-block { margin-bottom: 1.5rem; }
+.list-block > .list-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  margin-bottom: 0.6rem;
+}
+.list-block > .list-head h3 {
+  font-size: 1rem;
+  color: var(--walnut);
+  text-transform: uppercase;
+  letter-spacing: 0.04em;
+}
+.card {
+  position: relative;
+  border: 1px solid var(--line);
+  border-radius: 8px;
+  padding: 1.1rem 1.1rem 0.5rem;
+  margin-bottom: 0.85rem;
+  background: var(--surface);
+}
+.card-remove {
+  position: absolute;
+  top: 0.6rem;
+  right: 0.6rem;
+}
+.sub-list { margin-top: 0.5rem; padding-left: 1rem; border-left: 2px solid var(--line); }
+
+/* ---- Markdown split editor (blog body, interest details) ---- */
+.editor-grid { display: grid; grid-template-columns: 1fr; gap: 1.5rem; }
+@media (min-width: 880px) {
+  .editor-grid.with-preview { grid-template-columns: 1fr 1fr; }
+  /* Split the viewport: edge-to-edge, no gaps, tall columns. The panes break
+     past the view's 1.5rem side padding and share a single divider line. */
+  .md-split {
+    height: calc(100vh - 300px);
+    min-height: 440px;
+    gap: 0;
+    margin-left: -1.5rem;
+    margin-right: -1.5rem;
+  }
+  .md-split .preview, .md-split .body-area { border-radius: 0; }
+  .md-split .body-area { border-left: none; }
+  /* The panes bleed past the view's side padding (margin-left/right above) -
+     pull the label back in so it isn't flush against the viewport edge. */
+  .md-split-label { padding: 0 1.5rem; }
+}
+/* Each pane (preview / source) gets a label above it, so a div wraps the
+   label + the existing .preview / .body-area element. Sized like the
+   view's own h2 (e.g. "Edit post") so it reads as a heading, not a caption. */
+.md-split-pane { display: flex; flex-direction: column; min-height: 0; }
+.md-split .md-split-pane { height: 100%; }
+.md-split-label {
+  font-size: 1.5rem;
+  font-weight: 700;
+  color: var(--carbon);
+  margin-bottom: 0.6rem;
+}
+/* The textarea lives outside a .field wrapper, so it styles itself to mirror
+   the preview pane (same border, radius, padding) for a symmetric split. */
+.body-area {
+  min-height: 380px;
+  width: 100%;
+  font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  font-size: 0.92rem;
+  line-height: 1.6;
+  padding: 1rem 1.25rem;
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  background: var(--field-bg);
+  color: var(--carbon);
+}
+.body-area:focus { outline: 2px solid rgb(from var(--forest) r g b / 0.35); border-color: var(--forest); }
+.md-split .body-area { min-height: 0; height: 100%; resize: none; flex: 1; }
+.md-split .preview { height: 100%; flex: 1; }
+.preview {
+  border: 1px solid var(--line);
+  border-radius: 6px;
+  padding: 1rem 1.25rem;
+  overflow-y: auto;
+  background: var(--surface);
+}
+/* Mirrors the published post's typography (.post-content in assets/scss/_blog.scss)
+   so the preview is a stand-in for the real page, not a generic prose block. */
+.preview { font-size: 1.1rem; line-height: 1.7; }
+.preview h1, .preview h2, .preview h3, .preview h4 { margin-top: 2.5rem; color: var(--carbon); }
+.preview p { margin-bottom: 1.5rem; }
+.preview a { color: var(--forest); text-decoration: underline; text-underline-offset: 2px; }
+.preview a:hover { color: var(--forest-dark); }
+.preview blockquote { border-left: 4px solid var(--walnut); margin: 2rem 0; padding-left: 1.5rem; color: var(--muted); font-style: italic; }
+.preview pre { background: rgb(from var(--carbon) r g b / 0.05); padding: 1.5rem; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; margin-bottom: 1.5rem; }
+.preview code { background: rgb(from var(--carbon) r g b / 0.05); padding: 0.2em 0.4em; border-radius: 3px; font-size: 0.9em; }
+.preview pre code { background: transparent; padding: 0; }
+.preview ul, .preview ol { padding-left: 1.5rem; margin-bottom: 1.5rem; }
+.preview li { margin-bottom: 0.5rem; }
+.preview img { display: block; width: 100%; height: auto; }
+/* The "give dividers more margin" ask: spacing for in-content `---` rules,
+   which previously fell back to the cramped browser default. */
+.preview hr { margin: 2rem 0; border: none; border-top: 1px solid var(--line); }
+
+/* ---- Real site tokens (verbatim values from assets/scss/_theme.scss) ----
+   Used only by the full-page preview overlay below, so a draft renders with
+   the actual deployed palette/theme rather than the dashboard's own
+   --carbon/--forest tokens. Scoped names (--c-*) don't collide with those. */
+:root {
+  --c-accent: #228B22;
+  --c-text:   #1B1B1B;
+  --c-bg:     #FFFEFC;
+  --c-warm:   #704214;
+  --c-text-05: rgb(from var(--c-text) r g b / 0.05);
+  --c-text-10: rgb(from var(--c-text) r g b / 0.1);
+  --c-text-60: rgb(from var(--c-text) r g b / 0.6);
+  --c-text-70: rgb(from var(--c-text) r g b / 0.7);
+  --c-accent-10: rgb(from var(--c-accent) r g b / 0.1);
+  --c-accent-dark: hsl(from var(--c-accent) h s calc(l - 10));
+  --c-warm-30: rgb(from var(--c-warm) r g b / 0.3);
+}
+[data-palette="slate"]   { --c-accent: #3b6ea5; --c-warm: #566072; }
+[data-palette="crimson"] { --c-accent: #a4243b; --c-warm: #7a3b2e; }
+[data-palette="plum"]    { --c-accent: #6b4e8f; --c-warm: #6d5a7a; }
+[data-theme="dark"] { --c-text: #ECEAE3; --c-bg: #1A1A18; }
+
+/* ---- Full-page preview overlay ----
+   Hand-ported markup/CSS mirroring layouts/partials/{nav,footer}.html and
+   layouts/blog|research-interests/single.html, so a draft can be sanity-
+   checked against the real deployed look. Chrome (nav/footer) is rendered
+   for fidelity but not meant to be interactive. */
+.preview-overlay {
+  position: fixed;
+  inset: 0;
+  z-index: 1000;
+  overflow-y: auto;
+  background: var(--c-bg);
+}
+.preview-overlay-bar {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  display: flex;
+  justify-content: flex-end;
+  padding: 0.75rem 1rem;
+  background: var(--surface);
+  border-bottom: 1px solid var(--line);
+}
+.preview-page { display: flex; flex-direction: column; min-height: 100%; }
+.preview-overlay .site-header, .preview-overlay .footer { pointer-events: none; }
+
+.preview-overlay .container { max-width: 1024px; margin: 0 auto; padding: 0 24px; }
+.preview-overlay main.container { padding-top: 40px; flex: 1 0 auto; width: 100%; }
+
+.preview-overlay .site-header { background: var(--c-bg); border-bottom: 1px solid var(--c-text-10); }
+.preview-overlay .nav-container { display: flex; justify-content: space-between; align-items: center; padding: 8px 0; }
+.preview-overlay .nav-brand { font-weight: 700; font-size: 1.25rem; color: var(--c-accent); }
+.preview-overlay .nav-links { display: flex; gap: 24px; align-items: center; }
+.preview-overlay .nav-links a { color: var(--c-text); font-weight: 400; text-decoration: none; }
+.preview-overlay .nav-links a.active { color: var(--c-accent); font-weight: 500; }
+.preview-overlay .lang-switch summary { list-style: none; color: var(--c-text); }
+.preview-overlay .lang-switch summary::after { content: " \25be"; }
+.preview-overlay .theme-toggle { background: none; border: none; font-size: 1.1rem; color: var(--c-text); }
+
+.preview-overlay .footer { background: var(--c-bg); padding: 40px 0; text-align: center; border-top: 1px solid var(--c-text-10); }
+.preview-overlay .footer-container { color: var(--c-text-60); font-size: 0.9rem; }
+
+.preview-overlay .blog-post { max-width: 720px; margin: 0 auto; }
+.preview-overlay .post-header { margin-bottom: 3rem; text-align: center; }
+.preview-overlay .post-title { font-size: 2.5rem; margin-bottom: 1rem; line-height: 1.2; color: var(--c-text); }
+.preview-overlay .post-meta { color: var(--c-text-60); font-size: 0.95rem; margin-bottom: 1.5rem; }
+.preview-overlay .post-tags { display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center; }
+.preview-overlay .tag-pill { background-color: var(--c-accent-10); color: var(--c-accent); padding: 0.2rem 0.6rem; border-radius: 9999px; font-size: 0.8rem; font-weight: 500; text-decoration: none; }
+
+.preview-overlay .page-header h1 { color: var(--c-accent); margin-bottom: 16px; }
+.preview-overlay .interest-single { max-width: 720px; margin: 0 auto; }
+.preview-overlay .interest-lead { font-size: 1.15rem; color: var(--c-warm); font-style: italic; margin-bottom: 1.5rem; max-width: 65ch; }
+
+.preview-overlay .post-content { font-size: 1.1rem; line-height: 1.7; color: var(--c-text); }
+.preview-overlay .post-content h2, .preview-overlay .post-content h3, .preview-overlay .post-content h4 { margin-top: 2.5rem; color: var(--c-text); }
+.preview-overlay .post-content p { margin-bottom: 1.5rem; }
+.preview-overlay .post-content a { color: var(--c-accent); text-decoration: underline; text-underline-offset: 2px; }
+.preview-overlay .post-content a:hover { color: var(--c-accent-dark); }
+.preview-overlay .post-content blockquote { border-left: 4px solid var(--c-warm-30); margin: 2rem 0; padding-left: 1.5rem; color: var(--c-text-70); font-style: italic; }
+.preview-overlay .post-content pre { background-color: #f6f8fa; padding: 1.5rem; border-radius: 8px; overflow-x: auto; font-size: 0.9rem; margin-bottom: 1.5rem; border: 1px solid var(--c-text-05); }
+.preview-overlay .post-content code { background-color: var(--c-text-05); padding: 0.2em 0.4em; border-radius: 3px; font-size: 0.9em; }
+.preview-overlay .post-content pre code { background-color: transparent; padding: 0; }
+.preview-overlay .post-content ul, .preview-overlay .post-content ol { margin-bottom: 1.5rem; padding-left: 1.5rem; }
+.preview-overlay .post-content li { margin-bottom: 0.5rem; }
+.preview-overlay .post-content img { display: block; width: 100%; height: auto; }
+.preview-overlay .post-content hr { margin: 2rem 0; border: none; border-top: 1px solid var(--c-text-10); }
+
+.sticky-actions {
+  position: sticky;
+  bottom: 0;
+  display: flex;
+  gap: 0.6rem;
+  justify-content: flex-end;
+  padding: 0.85rem 0;
+  margin-top: 1.5rem;
+  background: linear-gradient(to top, var(--porcelain) 70%, transparent);
+}
+
+/* ---- Toast ---- */
+.toast {
+  position: fixed;
+  bottom: 1.5rem;
+  left: 50%;
+  transform: translateX(-50%);
+  padding: 0.7rem 1.25rem;
+  border-radius: 8px;
+  background: var(--carbon);
+  color: var(--porcelain);
+  font-size: 0.9rem;
+  box-shadow: 0 4px 16px rgba(0, 0, 0, 0.2);
+  z-index: 100;
+}
+.toast.toast--error { background: #b00020; }
+.toast.toast--ok { background: var(--forest); }
+
+/* ---- Loading ---- */
+.loading { color: var(--muted); padding: 2rem 0; text-align: center; }
